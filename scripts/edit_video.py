@@ -28,7 +28,7 @@ def main():
     filters.append(f"crop={w}:{h}")
     filters.append("setsar=1")
     if plan.get("zoom",False):
-        filters.append("scale=iw*1.04:ih*1.04,crop=iw:ih")
+        filters.append("crop=iw/1.04:ih/1.04,scale=iw:ih")
     if plan.get("subtitles"):
         sub=Path(plan["subtitles"])
         if not sub.is_file(): sys.exit(f"Subtitle file missing: {sub}")

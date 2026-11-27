@@ -81,3 +81,31 @@ Use two-pass loudnorm for more consistent results when requested or when quality
 - [ ] No black bars unless intentional
 - [ ] Output plays through and metadata is valid
 - [ ] Provide final file and a concise edit summary
+
+
+## Stage 2: Plan-based automation
+For multi-step jobs, create a JSON plan and run `scripts/edit_video.py INPUT OUTPUT --plan PLAN.json`. The plan fields are:
+- `format`: vertical | landscape | square (default vertical)
+- `start`: seconds (default 0)
+- `duration`: seconds (optional)
+- `subtitles`: path to SRT/ASS (optional)
+- `zoom`: boolean (subtle static 1.04 zoom)
+- `normalize_audio`: boolean
+- `music`: optional local audio file
+- `mix_original_audio`: boolean (default true; background music at conservative volume)
+- `crf`: integer quality value (default 21)
+
+Example plan:
+```json
+{
+  "format": "vertical",
+  "start": 0,
+  "duration": 30,
+  "subtitles": "captions.srt",
+  "normalize_audio": true,
+  "zoom": false,
+  "crf": 21
+}
+```
+
+Use the plan as a structured execution contract: translate the user's request into fields, explain what cannot be expressed (e.g. scene-aware cuts, word-level animated captions, object tracking, AI transcription), and do not claim those features are done. For retention-focused editing, inspect footage first and propose cut points; do not remove content without a clear basis.

@@ -109,3 +109,32 @@ Example plan:
 ```
 
 Use the plan as a structured execution contract: translate the user's request into fields, explain what cannot be expressed (e.g. scene-aware cuts, word-level animated captions, object tracking, AI transcription), and do not claim those features are done. For retention-focused editing, inspect footage first and propose cut points; do not remove content without a clear basis.
+
+
+## Stage 3: Silence trimming and Indonesian captions
+
+### Remove long pauses
+Run:
+```bash
+python scripts/auto_cut_silence.py INPUT.mp4 OUTPUT.mp4 --threshold -35dB --min-silence 0.65 --padding 0.12
+```
+- This detects quiet intervals in the audio and removes long pauses, keeping a small amount of padding.
+- Threshold and minimum silence length depend on room noise and speaking style. Review the output; do not cut breaths or intentional dramatic pauses indiscriminately.
+- For music-heavy or noisy clips, silence detection may be inaccurate. Use a speech-aware editor/ASR review if available.
+
+### Auto subtitles (local Indonesian transcription)
+Install optional package:
+```bash
+pip install -r requirements-optional.txt
+```
+Generate SRT:
+```bash
+python scripts/transcribe_srt.py INPUT.mp4 captions.srt --model small --language id
+```
+Model sizes trade speed and accuracy. CPU works but can be slow; CUDA requires a compatible environment. Review proper names, slang, product names, and punctuation before burning captions.
+
+### Recommended two-step workflow
+1. Transcribe first, then review the SRT.
+2. Apply silence trim to a copy only after checking detected cuts.
+3. Export vertical using `export_short.py` and pass the reviewed SRT.
+4. Verify final render and watch the whole clip (or at least review cut points and captions).

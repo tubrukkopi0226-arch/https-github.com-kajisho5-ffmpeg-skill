@@ -1,0 +1,29 @@
+# FFmpeg Creator Skill 🇮🇩
+
+Toolkit and agent instructions for editing short-form videos locally with FFmpeg. Optimized for Indonesian TikTok, Instagram Reels, and YouTube Shorts creators.
+
+## Features
+- Vertical 9:16 export (1080×1920), horizontal 16:9, square 1:1
+- Trim clips, resize/crop, encode H.264 + AAC
+- Optional subtitle burn-in (SRT/ASS)
+- Optional music/audio replacement or mix workflows
+- Loudness normalization and quality verification
+- Safe local processing: no upload, no API key
+
+## Requirements
+- FFmpeg and FFprobe installed and available in PATH
+- Python 3.9+ (only for helper script)
+
+## Quick export
+```bash
+python scripts/export_short.py input.mp4 output.mp4 --preset vertical
+python scripts/export_short.py input.mp4 output.mp4 --preset vertical --start 2.5 --duration 18
+python scripts/export_short.py input.mp4 output.mp4 --preset vertical --subtitles captions.srt
+python scripts/export_short.py input.mp4 output.mp4 --preset landscape
+```
+
+## Agent Skill
+Read [SKILL.md](SKILL.md) for natural-language editing workflow, presets, Indonesian short-video conventions, and verification checklist.
+
+## Disclaimer
+This project provides FFmpeg command recipes and a helper script. It does not automatically generate speech recognition captions; caption files must be supplied unless the agent has a transcription tool available.

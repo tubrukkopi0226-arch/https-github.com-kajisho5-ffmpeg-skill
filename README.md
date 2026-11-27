@@ -35,3 +35,16 @@ Create a JSON edit plan and execute it with the new renderer:
 python scripts/edit_video.py footage.mp4 reels.mp4 --plan examples/reels_plan.json
 ```
 Plan example: [examples/reels_plan.json](examples/reels_plan.json). Details: [SKILL.md](SKILL.md).
+
+
+## Stage 3: Silence trimming & auto captions
+Optional local speech recognition is powered by faster-whisper:
+```bash
+pip install -r requirements-optional.txt
+python scripts/transcribe_srt.py input.mp4 captions.srt --language id --model small
+```
+Remove long quiet gaps:
+```bash
+python scripts/auto_cut_silence.py input.mp4 output_cut.mp4 --min-silence 0.65 --padding 0.12
+```
+Review cuts and caption text before publishing. Silence detection can misclassify breaths or intentional pauses.

@@ -1,0 +1,9 @@
+{
+  "format": "vertical",
+  "start": 0,
+  "duration": 30,
+  "subtitles": "captions.srt",
+  "normalize_audio": true,
+  "zoom": false,
+  "crf": 21
+}

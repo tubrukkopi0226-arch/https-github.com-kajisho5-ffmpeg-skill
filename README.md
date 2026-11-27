@@ -27,3 +27,11 @@ Read [SKILL.md](SKILL.md) for natural-language editing workflow, presets, Indone
 
 ## Disclaimer
 This project provides FFmpeg command recipes and a helper script. It does not automatically generate speech recognition captions; caption files must be supplied unless the agent has a transcription tool available.
+
+
+## Stage 2: Plan-based edits
+Create a JSON edit plan and execute it with the new renderer:
+```bash
+python scripts/edit_video.py footage.mp4 reels.mp4 --plan examples/reels_plan.json
+```
+Plan example: [examples/reels_plan.json](examples/reels_plan.json). Details: [SKILL.md](SKILL.md).
